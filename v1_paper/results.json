@@ -1,0 +1,330 @@
+{
+ "n_events": 1053736,
+ "class_counts": [
+  1184,
+  220,
+  398
+ ],
+ "rf_best": {
+  "clf__max_depth": 12,
+  "clf__min_samples_leaf": 1,
+  "clf__n_estimators": 300
+ },
+ "xgb_best": {
+  "clf__learning_rate": 0.1,
+  "clf__max_depth": 6,
+  "clf__n_estimators": 150
+ },
+ "rf_cv": [
+  0.9626468851423085,
+  0.026219867759162373
+ ],
+ "xgb_cv": [
+  0.9566474671318854,
+  0.02646306016683855
+ ],
+ "selected": [
+  "iat_mean",
+  "iat_std",
+  "attempts_per_hour",
+  "burst1m_mean",
+  "burst1m_max",
+  "burst10m_mean",
+  "burst10m_max",
+  "burst1h_max",
+  "fail_ratio",
+  "obs_hours"
+ ],
+ "rf_importance": {
+  "iat_mean": 0.1179,
+  "iat_std": 0.07,
+  "attempts_per_hour": 0.1209,
+  "burst1m_mean": 0.0822,
+  "burst1m_max": 0.0829,
+  "burst10m_mean": 0.0766,
+  "burst10m_max": 0.0759,
+  "burst1h_max": 0.0133,
+  "fail_ratio": 0.1536,
+  "obs_hours": 0.2066
+ },
+ "RF": {
+  "cm": [
+   [
+    216,
+    0,
+    21
+   ],
+   [
+    0,
+    44,
+    0
+   ],
+   [
+    1,
+    0,
+    79
+   ]
+  ],
+  "per_class": {
+   "benign": [
+    0.9953917050691244,
+    0.9113924050632911,
+    0.9515418502202643
+   ],
+   "fast": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "low-and-slow": [
+    0.79,
+    0.9875,
+    0.8777777777777778
+   ]
+  },
+  "macro_f1": 0.943106542666014,
+  "auc_ovr": 0.9911020322688823,
+  "attack": {
+   "precision": 0.8541666666666666,
+   "recall": 0.9919354838709677,
+   "f1": 0.917910447761194,
+   "fpr_benign": 0.08860759493670886,
+   "fp": 21,
+   "tn": 216,
+   "recall_fast": 1.0,
+   "recall_slow": 0.9875
+  },
+  "slow_vs_benign": {
+   "precision": 0.79,
+   "recall": 0.9875,
+   "f1": 0.8777777777777778,
+   "fpr_benign": 0.08860759493670886,
+   "fp": 21,
+   "tn": 216
+  }
+ },
+ "XGB": {
+  "cm": [
+   [
+    221,
+    0,
+    16
+   ],
+   [
+    0,
+    44,
+    0
+   ],
+   [
+    8,
+    0,
+    72
+   ]
+  ],
+  "per_class": {
+   "benign": [
+    0.9650655021834061,
+    0.9324894514767933,
+    0.9484978540772532
+   ],
+   "fast": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "low-and-slow": [
+    0.8181818181818182,
+    0.9,
+    0.8571428571428571
+   ]
+  },
+  "macro_f1": 0.9352135704067034,
+  "auc_ovr": 0.9896103141492537,
+  "attack": {
+   "precision": 0.8787878787878788,
+   "recall": 0.9354838709677419,
+   "f1": 0.90625,
+   "fpr_benign": 0.06751054852320675,
+   "fp": 16,
+   "tn": 221,
+   "recall_fast": 1.0,
+   "recall_slow": 0.9
+  },
+  "slow_vs_benign": {
+   "precision": 0.8181818181818182,
+   "recall": 0.9,
+   "f1": 0.8571428571428571,
+   "fpr_benign": 0.06751054852320675,
+   "fp": 16,
+   "tn": 221
+  }
+ },
+ "baselines": {
+  "Account lockout (5/30 min, 15 min lock)": {
+   "precision": 0.6611111111111111,
+   "recall": 0.9596774193548387,
+   "f1": 0.7828947368421053,
+   "fpr_benign": 0.25738396624472576,
+   "fp": 61,
+   "tn": 176,
+   "recall_fast": 1.0,
+   "recall_slow": 0.9375,
+   "mcnemar_RF_vs": [
+    46,
+    2,
+    8.363087999896379e-12
+   ]
+  },
+  "Fail2Ban-style IP ban (5 failures/10 min)": {
+   "precision": 0.688,
+   "recall": 0.6935483870967742,
+   "f1": 0.6907630522088354,
+   "fpr_benign": 0.16455696202531644,
+   "fp": 39,
+   "tn": 198,
+   "recall_fast": 1.0,
+   "recall_slow": 0.525,
+   "mcnemar_RF_vs": [
+    71,
+    16,
+    1.9569930350880077e-09
+   ]
+  },
+  "Fixed-rate limit (>10 req/min per IP)": {
+   "precision": 1.0,
+   "recall": 0.3548387096774194,
+   "f1": 0.5238095238095238,
+   "fpr_benign": 0.0,
+   "fp": 0,
+   "tn": 237,
+   "recall_fast": 1.0,
+   "recall_slow": 0.0,
+   "mcnemar_RF_vs": [
+    79,
+    21,
+    4.3373666334216375e-09
+   ]
+  }
+ },
+ "mcnemar_RF_XGB_3class": [
+  7,
+  5,
+  0.7744140625
+ ],
+ "mcnemar_RF_XGB_attack": [
+  7,
+  5,
+  0.7744140625
+ ],
+ "boot_diff_f1": [
+  0.007850483167863716,
+  -0.010128097532789534,
+  0.027547120370918637
+ ],
+ "boot_diff_auc": [
+  0.0014447875001675828,
+  -0.0013878062208856983,
+  0.004652772530911692
+ ],
+ "ci_macro_f1": {
+  "RF": [
+   0.9195279810374238,
+   0.9652099632335592
+  ],
+  "XGB": [
+   0.907962121806345,
+   0.9593083433188883
+  ]
+ },
+ "delay": {
+  "0.25": {
+   "recall_fast": 1.0,
+   "recall_slow": 0.5,
+   "fpr_benign": 0.03375527426160337
+  },
+  "1": {
+   "recall_fast": 1.0,
+   "recall_slow": 0.55,
+   "fpr_benign": 0.05907172995780591
+  },
+  "2": {
+   "recall_fast": 1.0,
+   "recall_slow": 0.6,
+   "fpr_benign": 0.05485232067510549
+  },
+  "4": {
+   "recall_fast": 1.0,
+   "recall_slow": 0.95,
+   "fpr_benign": 0.10126582278481013
+  },
+  "8": {
+   "recall_fast": 1.0,
+   "recall_slow": 0.9625,
+   "fpr_benign": 0.0970464135021097
+  },
+  "12": {
+   "recall_fast": 1.0,
+   "recall_slow": 0.9875,
+   "fpr_benign": 0.10548523206751055
+  },
+  "24": {
+   "recall_fast": 1.0,
+   "recall_slow": 0.9875,
+   "fpr_benign": 0.10970464135021098
+  },
+  "48": {
+   "recall_fast": 1.0,
+   "recall_slow": 1.0,
+   "fpr_benign": 0.10126582278481013
+  }
+ },
+ "slow_ttd_hours_median_iqr": [
+  0.9533912749211322,
+  0.09054581066086737,
+  3.8256316226117777
+ ],
+ "slow_attempts_to_detect_median_iqr": [
+  15.0,
+  5.0,
+  15.0
+ ],
+ "slow_detected_eventually": 1.0,
+ "lat_feat_ms": 0.1954247139999552,
+ "lat_pred_ms": 11.44067987599999,
+ "shifted_B": {
+  "macro_f1": 0.9320938908869514,
+  "attack": {
+   "precision": 0.8520971302428256,
+   "recall": 0.965,
+   "f1": 0.9050410316529894,
+   "fpr_benign": 0.08375,
+   "fp": 67,
+   "tn": 733
+  },
+  "recall_slow": 0.944,
+  "recall_fast": 1.0,
+  "n": 1200
+ },
+ "evasion_recall_attack": 0.675,
+ "evasion_n": 200,
+ "ablation": {
+  "without account features (n_accounts, user_entropy)": {
+   "test_macro_f1": 0.9434827709163992,
+   "shifted_macro_f1": 0.9262892158925743
+  },
+  "without history features (n_attempts, obs_hours)": {
+   "test_macro_f1": 0.9723617214201017,
+   "shifted_macro_f1": 0.9133474566294515
+  },
+  "without failure ratio": {
+   "test_macro_f1": 0.9451651963328144,
+   "shifted_macro_f1": 0.8983208665694157
+  }
+ },
+ "auc_per_class": [
+  0.9884306519667891,
+  1.0,
+  0.9848754448398576
+ ],
+ "runtime_s": 104.6592845916748
+}
